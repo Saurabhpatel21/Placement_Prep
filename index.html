@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BCA Placement Prep Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0f14;
+    --bg2: #13161e;
+    --card: #1a1d28;
+    --card2: #1f2333;
+    --border: #2a2d3e;
+    --border2: #353857;
+    --text: #e8eaf0;
+    --text2: #9499b0;
+    --text3: #5c6080;
+    --accent: #6c63ff;
+    --accent2: #8b85ff;
+    --green: #22c55e;
+    --green2: #16a34a;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --teal: #14b8a6;
+    --pink: #ec4899;
+    --indigo: #6366f1;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: linear-gradient(135deg, #1a1d28 0%, #0d0f14 60%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 32px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header-inner { max-width: 1300px; margin: 0 auto; position: relative; }
+  .header-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  h1 { font-size: 22px; font-weight: 700; color: var(--text); }
+  h1 span { color: var(--accent2); }
+  .badge {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+    padding: 4px 10px; border-radius: 20px;
+    background: rgba(108,99,255,0.15); color: var(--accent2);
+    border: 1px solid rgba(108,99,255,0.3);
+  }
+  .header-meta { margin-top: 14px; display: flex; gap: 24px; flex-wrap: wrap; }
+  .meta-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text2); }
+  .meta-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+
+  /* ─── LAYOUT ─── */
+  .container { max-width: 1300px; margin: 0 auto; padding: 28px 32px; }
+
+  /* ─── NAV TABS ─── */
+  .tabs { display: flex; gap: 4px; margin-bottom: 28px; background: var(--card); border-radius: 12px; padding: 4px; width: fit-content; }
+  .tab {
+    padding: 8px 18px; border-radius: 9px; border: none; cursor: pointer;
+    font-size: 13px; font-weight: 500; font-family: 'Inter', sans-serif;
+    color: var(--text2); background: transparent; transition: all 0.2s;
+  }
+  .tab:hover { color: var(--text); background: var(--card2); }
+  .tab.active { background: var(--accent); color: #fff; }
+
+  /* ─── SECTION PANEL ─── */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ─── SECTION TITLE ─── */
+  .section-title {
+    font-size: 18px; font-weight: 600; color: var(--text);
+    margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+  }
+  .section-title .icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+
+  /* ─── STATS ROW ─── */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .stat-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px 20px;
+    position: relative; overflow: hidden;
+  }
+  .stat-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    height: 3px; width: 100%;
+  }
+  .stat-card.purple::after { background: linear-gradient(90deg, var(--accent), var(--indigo)); }
+  .stat-card.green::after { background: linear-gradient(90deg, var(--green), var(--teal)); }
+  .stat-card.amber::after { background: linear-gradient(90deg, var(--amber), var(--pink)); }
+  .stat-card.red::after { background: linear-gradient(90deg, var(--red), var(--pink)); }
+  .stat-card.teal::after { background: linear-gradient(90deg, var(--teal), var(--green)); }
+  .stat-label { font-size: 11px; font-weight: 500; color: var(--text3); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .stat-value { font-size: 28px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+  .stat-sub { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px;
+  }
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px; flex-wrap: wrap; gap: 8px;
+  }
+  .card-title { font-size: 14px; font-weight: 600; color: var(--text); }
+
+  /* ─── GRID ─── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  /* ─── TIMELINE / TIMETABLE ─── */
+  .week-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--text3); margin: 20px 0 10px; padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .day-row {
+    display: grid; grid-template-columns: 90px 1fr;
+    gap: 0; margin-bottom: 2px;
+    border-radius: var(--radius-sm); overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .day-label {
+    background: var(--card2); padding: 10px 14px;
+    font-size: 12px; font-weight: 600; color: var(--text2);
+    display: flex; flex-direction: column; justify-content: center;
+    border-right: 1px solid var(--border);
+  }
+  .day-label .date { font-size: 10px; color: var(--text3); margin-top: 2px; }
+  .day-topics { padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .topic-pill {
+    font-size: 11px; font-weight: 500; padding: 3px 10px;
+    border-radius: 20px; white-space: nowrap;
+  }
+  .pill-python { background: rgba(108,99,255,0.15); color: var(--accent2); border: 1px solid rgba(108,99,255,0.25); }
+  .pill-dsa    { background: rgba(20,184,166,0.15); color: var(--teal); border: 1px solid rgba(20,184,166,0.25); }
+  .pill-lc     { background: rgba(245,158,11,0.15); color: var(--amber); border: 1px solid rgba(245,158,11,0.25); }
+  .pill-cs     { background: rgba(236,72,153,0.15); color: var(--pink); border: 1px solid rgba(236,72,153,0.25); }
+  .pill-be     { background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.25); }
+  .pill-rest   { background: rgba(100,100,100,0.15); color: var(--text2); border: 1px solid var(--border); }
+
+  /* ─── DSA TOPICS ─── */
+  .topic-card {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 10px;
+    display: flex; align-items: flex-start; gap: 12px;
+    cursor: pointer; transition: border-color 0.2s;
+  }
+  .topic-card:hover { border-color: var(--accent); }
+  .topic-num {
+    min-width: 28px; height: 28px; border-radius: 6px;
+    background: rgba(108,99,255,0.15); color: var(--accent2);
+    font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .topic-info { flex: 1; }
+  .topic-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .topic-meta { font-size: 11px; color: var(--text2); }
+  .topic-check {
+    width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; cursor: pointer; transition: all 0.2s; flex-shrink: 0;
+  }
+  .topic-check.done { background: var(--green); border-color: var(--green); color: #fff; }
+
+  /* ─── LEETCODE ─── */
+  .lc-table { width: 100%; border-collapse: collapse; }
+  .lc-table th {
+    text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--text3); padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .lc-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--text2); }
+  .lc-table tr:last-child td { border-bottom: none; }
+  .lc-table tr:hover td { background: var(--card2); color: var(--text); }
+  .diff { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .diff-easy   { background: rgba(34,197,94,0.15); color: var(--green); }
+  .diff-medium { background: rgba(245,158,11,0.15); color: var(--amber); }
+  .diff-hard   { background: rgba(239,68,68,0.15); color: var(--red); }
+  .lc-link { color: var(--accent2); text-decoration: none; font-size: 12px; }
+  .lc-link:hover { text-decoration: underline; }
+  .q-num { font-family: 'JetBrains Mono', monospace; color: var(--text3); font-size: 11px; }
+
+  /* ─── CORE SUBJECTS ─── */
+  .subject-card {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px 20px;
+  }
+  .subject-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .subject-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .subject-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .subject-topics { list-style: none; }
+  .subject-topics li {
+    font-size: 12px; color: var(--text2); padding: 5px 0;
+    border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px;
+  }
+  .subject-topics li:last-child { border-bottom: none; }
+  .subject-topics li::before { content: '›'; color: var(--accent2); font-weight: 700; }
+
+  /* ─── BACKEND ─── */
+  .be-phase {
+    border-left: 3px solid var(--accent); padding-left: 16px; margin-bottom: 20px;
+  }
+  .be-phase-title { font-size: 13px; font-weight: 700; color: var(--accent2); margin-bottom: 8px; }
+  .be-topics { display: flex; flex-wrap: wrap; gap: 8px; }
+  .be-tag {
+    font-size: 11px; font-weight: 500; padding: 4px 12px;
+    border-radius: 6px; background: var(--card2);
+    border: 1px solid var(--border2); color: var(--text2);
+  }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-wrap { margin-bottom: 10px; }
+  .progress-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--text2); margin-bottom: 5px; }
+  .progress-bar { height: 6px; background: var(--card2); border-radius: 10px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 10px; transition: width 0.5s; }
+
+  /* ─── LEGEND ─── */
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text2); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  /* ─── RESOURCE LINKS ─── */
+  .resource-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .resource-item {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 12px 14px;
+    text-decoration: none; transition: border-color 0.2s, transform 0.15s;
+    display: block;
+  }
+  .resource-item:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .resource-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .resource-type { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  /* ─── SCROLLABLE TABLE WRAP ─── */
+  .table-wrap { overflow-x: auto; }
+
+  /* ─── PHASE BADGE ─── */
+  .phase-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 600; padding: 3px 10px;
+    border-radius: 20px; margin-bottom: 12px;
+  }
+  .phase1 { background: rgba(108,99,255,0.15); color: var(--accent2); border: 1px solid rgba(108,99,255,0.3); }
+  .phase2 { background: rgba(20,184,166,0.15); color: var(--teal); border: 1px solid rgba(20,184,166,0.3); }
+  .phase3 { background: rgba(245,158,11,0.15); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="logo">
+        <div class="logo-icon">🚀</div>
+        <div>
+          <h1>BCA <span>Placement Prep</span></h1>
+        </div>
+      </div>
+      <span class="badge">June 30 → August 30, 2025 · 62 Days</span>
+    </div>
+    <div class="header-meta">
+      <div class="meta-item"><div class="meta-dot"></div> Python + DSA</div>
+      <div class="meta-item"><div class="meta-dot" style="background:var(--teal)"></div> 50 LeetCode Problems</div>
+      <div class="meta-item"><div class="meta-dot" style="background:var(--amber)"></div> Backend Development</div>
+      <div class="meta-item"><div class="meta-dot" style="background:var(--pink)"></div> Core CS Subjects</div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card purple">
+      <div class="stat-label">Total Days</div>
+      <div class="stat-value">62</div>
+      <div class="stat-sub">June 30 – Aug 30</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-label">DSA Topics</div>
+      <div class="stat-value">20</div>
+      <div class="stat-sub">Arrays → Graphs</div>
+    </div>
+    <div class="stat-card amber">
+      <div class="stat-label">LeetCode</div>
+      <div class="stat-value">50</div>
+      <div class="stat-sub">Top placement Qs</div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-label">Core Subjects</div>
+      <div class="stat-value">5</div>
+      <div class="stat-sub">OS, DBMS, CN, OOP, SE</div>
+    </div>
+    <div class="stat-card teal">
+      <div class="stat-label">Backend</div>
+      <div class="stat-value">4</div>
+      <div class="stat-sub">Python · Flask · SQL · Deploy</div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('timetable')">📅 Timetable</button>
+    <button class="tab" onclick="switchTab('dsa')">🧠 Python + DSA</button>
+    <button class="tab" onclick="switchTab('leetcode')">⚡ LeetCode 50</button>
+    <button class="tab" onclick="switchTab('core')">📚 Core Subjects</button>
+    <button class="tab" onclick="switchTab('backend')">🔧 Backend Dev</button>
+    <button class="tab" onclick="switchTab('resources')">🔗 Resources</button>
+  </div>
+
+  <!-- ══════════════ TIMETABLE ══════════════ -->
+  <div id="panel-timetable" class="panel active">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(108,99,255,0.15)">📅</div>
+      Day-by-Day Study Timetable (June 30 – Aug 30)
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Python/DSA</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--teal)"></div>DSA Practice</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div>LeetCode</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--pink)"></div>Core Subjects</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Backend Dev</div>
+    </div>
+
+    <!-- PHASE 1 -->
+    <div class="phase-badge phase1">📌 Phase 1 · Python Foundations + Arrays (Jun 30 – Jul 13)</div>
+
+    <div class="week-label">Week 1 · Jun 30 – Jul 6</div>
+    <div id="week1"></div>
+
+    <div class="week-label">Week 2 · Jul 7 – Jul 13</div>
+    <div id="week2"></div>
+
+    <!-- PHASE 2 -->
+    <div class="phase-badge phase2" style="margin-top:20px">📌 Phase 2 · Core DSA + LeetCode (Jul 14 – Aug 3)</div>
+
+    <div class="week-label">Week 3 · Jul 14 – Jul 20</div>
+    <div id="week3"></div>
+
+    <div class="week-label">Week 4 · Jul 21 – Jul 27</div>
+    <div id="week4"></div>
+
+    <div class="week-label">Week 5 · Jul 28 – Aug 3</div>
+    <div id="week5"></div>
+
+    <!-- PHASE 3 -->
+    <div class="phase-badge phase3" style="margin-top:20px">📌 Phase 3 · Backend + Revision + Mock (Aug 4 – Aug 30)</div>
+
+    <div class="week-label">Week 6 · Aug 4 – Aug 10</div>
+    <div id="week6"></div>
+
+    <div class="week-label">Week 7 · Aug 11 – Aug 17</div>
+    <div id="week7"></div>
+
+    <div class="week-label">Week 8 · Aug 18 – Aug 24</div>
+    <div id="week8"></div>
+
+    <div class="week-label">Week 9 · Aug 25 – Aug 30</div>
+    <div id="week9"></div>
+  </div>
+
+  <!-- ══════════════ DSA ══════════════ -->
+  <div id="panel-dsa" class="panel">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(20,184,166,0.15)">🧠</div>
+      Python + DSA Roadmap
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🐍 Python Foundations</div>
+          </div>
+          <div id="python-topics"></div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📊 Data Structures</div>
+          </div>
+          <div id="ds-topics"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⚙️ Algorithms</div>
+          </div>
+          <div id="algo-topics"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ LEETCODE ══════════════ -->
+  <div id="panel-leetcode" class="panel">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(245,158,11,0.15)">⚡</div>
+      Top 50 LeetCode Problems for Placement
+    </div>
+
+    <div class="card">
+      <div class="progress-wrap">
+        <div class="progress-head"><span>Easy (20)</span><span style="color:var(--green)">Must Do First</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:40%; background:var(--green)"></div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-head"><span>Medium (24)</span><span style="color:var(--amber)">Core Placement Level</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:48%; background:var(--amber)"></div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-head"><span>Hard (6)</span><span style="color:var(--red)">Bonus / FAANG</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:12%; background:var(--red)"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table class="lc-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Problem</th>
+              <th>Category</th>
+              <th>Difficulty</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody id="lc-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ CORE SUBJECTS ══════════════ -->
+  <div id="panel-core" class="panel">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(236,72,153,0.15)">📚</div>
+      Core CS Subjects
+    </div>
+    <div class="grid-3" id="core-subjects-grid"></div>
+  </div>
+
+  <!-- ══════════════ BACKEND ══════════════ -->
+  <div id="panel-backend" class="panel">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(34,197,94,0.15)">🔧</div>
+      Backend Development — Python (Flask + REST + SQL + Deploy)
+    </div>
+
+    <div class="card">
+      <div class="be-phase">
+        <div class="be-phase-title">Phase 1 · Python Web Basics (Week 6 – 7)</div>
+        <div class="be-topics">
+          <span class="be-tag">HTTP Methods (GET/POST/PUT/DELETE)</span>
+          <span class="be-tag">Flask Setup & Virtual Env</span>
+          <span class="be-tag">Routes & URL Rules</span>
+          <span class="be-tag">Templates (Jinja2)</span>
+          <span class="be-tag">Request & Response Objects</span>
+          <span class="be-tag">JSON APIs</span>
+          <span class="be-tag">Flask Blueprints</span>
+          <span class="be-tag">Error Handling</span>
+          <span class="be-tag">Flask-CORS</span>
+        </div>
+      </div>
+      <div class="be-phase">
+        <div class="be-phase-title">Phase 2 · Database (Week 7 – 8)</div>
+        <div class="be-topics">
+          <span class="be-tag">SQLite Basics</span>
+          <span class="be-tag">Flask-SQLAlchemy ORM</span>
+          <span class="be-tag">Models & Migrations</span>
+          <span class="be-tag">CRUD Operations</span>
+          <span class="be-tag">Relationships (1:N, M:N)</span>
+          <span class="be-tag">PostgreSQL Basics</span>
+          <span class="be-tag">Query Optimization</span>
+        </div>
+      </div>
+      <div class="be-phase">
+        <div class="be-phase-title">Phase 3 · REST API + Auth (Week 8)</div>
+        <div class="be-topics">
+          <span class="be-tag">RESTful API Design</span>
+          <span class="be-tag">JWT Authentication</span>
+          <span class="be-tag">Flask-JWT-Extended</span>
+          <span class="be-tag">Password Hashing (bcrypt)</span>
+          <span class="be-tag">Middleware</span>
+          <span class="be-tag">API Versioning</span>
+          <span class="be-tag">Postman Testing</span>
+          <span class="be-tag">Input Validation</span>
+        </div>
+      </div>
+      <div class="be-phase" style="border-left-color: var(--green)">
+        <div class="be-phase-title" style="color:var(--green)">Phase 4 · Deploy to Vercel / Render (Week 9)</div>
+        <div class="be-topics">
+          <span class="be-tag">Git + GitHub</span>
+          <span class="be-tag">requirements.txt</span>
+          <span class="be-tag">Vercel (Serverless Python)</span>
+          <span class="be-tag">Render (Flask Deploy)</span>
+          <span class="be-tag">Environment Variables</span>
+          <span class="be-tag">vercel.json Config</span>
+          <span class="be-tag">CI/CD Basics</span>
+          <span class="be-tag">README + Portfolio</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">🗂️ Suggested Backend Project — Task Manager REST API</div></div>
+      <div style="font-size:12px; color:var(--text2); line-height:1.8;">
+        <b style="color:var(--text)">Features:</b> User registration/login (JWT) · CRUD tasks · Due dates · Priority tags · Mark complete<br>
+        <b style="color:var(--text)">Stack:</b> Python · Flask · SQLAlchemy · SQLite → PostgreSQL · Deployed on Render/Vercel<br>
+        <b style="color:var(--text)">Endpoints:</b> POST /auth/register · POST /auth/login · GET /tasks · POST /tasks · PUT /tasks/:id · DELETE /tasks/:id<br>
+        <b style="color:var(--text)">GitHub:</b> Well-documented README · Postman collection · Live URL in bio
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ RESOURCES ══════════════ -->
+  <div id="panel-resources" class="panel">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(99,102,241,0.15)">🔗</div>
+      Best Free Resources
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px">Python</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://docs.python.org/3/tutorial/" target="_blank">
+          <div class="resource-name">Python Official Docs</div><div class="resource-type">Tutorial · Free</div>
+        </a>
+        <a class="resource-item" href="https://www.w3schools.com/python/" target="_blank">
+          <div class="resource-name">W3Schools Python</div><div class="resource-type">Quick Reference</div>
+        </a>
+        <a class="resource-item" href="https://realpython.com" target="_blank">
+          <div class="resource-name">Real Python</div><div class="resource-type">In-depth Articles</div>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/@coreyms" target="_blank">
+          <div class="resource-name">Corey Schafer YT</div><div class="resource-type">Video Course</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px">DSA</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://leetcode.com" target="_blank">
+          <div class="resource-name">LeetCode</div><div class="resource-type">Practice Platform</div>
+        </a>
+        <a class="resource-item" href="https://www.geeksforgeeks.org/data-structures/" target="_blank">
+          <div class="resource-name">GeeksForGeeks DSA</div><div class="resource-type">Theory + Code</div>
+        </a>
+        <a class="resource-item" href="https://visualgo.net/en" target="_blank">
+          <div class="resource-name">VisuAlgo</div><div class="resource-type">Visualize Algorithms</div>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/@NeetCode" target="_blank">
+          <div class="resource-name">NeetCode YT</div><div class="resource-type">LeetCode Solutions</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px">Backend / Flask</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://flask.palletsprojects.com/en/latest/" target="_blank">
+          <div class="resource-name">Flask Docs</div><div class="resource-type">Official Docs</div>
+        </a>
+        <a class="resource-item" href="https://flask-sqlalchemy.palletsprojects.com/" target="_blank">
+          <div class="resource-name">Flask-SQLAlchemy</div><div class="resource-type">ORM Docs</div>
+        </a>
+        <a class="resource-item" href="https://render.com" target="_blank">
+          <div class="resource-name">Render</div><div class="resource-type">Free Flask Hosting</div>
+        </a>
+        <a class="resource-item" href="https://vercel.com/docs/functions/runtimes/python" target="_blank">
+          <div class="resource-name">Vercel Python</div><div class="resource-type">Serverless Deploy</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px">Core Subjects</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.geeksforgeeks.org/operating-systems/" target="_blank">
+          <div class="resource-name">GFG — OS</div><div class="resource-type">OS Theory</div>
+        </a>
+        <a class="resource-item" href="https://www.geeksforgeeks.org/dbms/" target="_blank">
+          <div class="resource-name">GFG — DBMS</div><div class="resource-type">Database Concepts</div>
+        </a>
+        <a class="resource-item" href="https://www.geeksforgeeks.org/computer-network-tutorials/" target="_blank">
+          <div class="resource-name">GFG — CN</div><div class="resource-type">Networking</div>
+        </a>
+        <a class="resource-item" href="https://www.interviewbit.com/oops-interview-questions/" target="_blank">
+          <div class="resource-name">InterviewBit OOP</div><div class="resource-type">OOP Interview Qs</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+// ─── DATA ─────────────────────────────────────────────────────────
+
+const timetable = {
+  week1: [
+    { day:'Mon', date:'Jun 30', topics:[['Python: Basics, Variables, I/O','python'],['Arrays Intro','dsa'],['OS: Process Concepts','cs']] },
+    { day:'Tue', date:'Jul 1',  topics:[['Python: Strings, Lists','python'],['Array Traversal','dsa'],['LeetCode #1 Two Sum','lc']] },
+    { day:'Wed', date:'Jul 2',  topics:[['Python: Tuples, Sets, Dict','python'],['Prefix Sum','dsa'],['DBMS: ER Model','cs']] },
+    { day:'Thu', date:'Jul 3',  topics:[['Python: Functions, *args','python'],['Sliding Window Intro','dsa'],['LeetCode #121 Best Time to Buy Stock','lc']] },
+    { day:'Fri', date:'Jul 4',  topics:[['Python: File I/O, Exceptions','python'],['Two Pointers Intro','dsa'],['OS: Scheduling','cs']] },
+    { day:'Sat', date:'Jul 5',  topics:[['Python: OOP Basics (Class, __init__)','python'],['LeetCode #26 Remove Duplicates','lc'],['DBMS: SQL Basics','cs']] },
+    { day:'Sun', date:'Jul 6',  topics:[['Revision + Mini Project','rest']] },
+  ],
+  week2: [
+    { day:'Mon', date:'Jul 7',  topics:[['Python: Inheritance, Polymorphism','python'],['Stack (List as stack)','dsa'],['OS: Deadlock','cs']] },
+    { day:'Tue', date:'Jul 8',  topics:[['Python: Decorators, Generators','python'],['Queue (collections.deque)','dsa'],['LeetCode #20 Valid Parentheses','lc']] },
+    { day:'Wed', date:'Jul 9',  topics:[['Python: List Comprehensions','python'],['Linked List (Node class)','dsa'],['CN: OSI Model','cs']] },
+    { day:'Thu', date:'Jul 10', topics:[['Python: Lambda, map, filter','python'],['Linked List: Reverse, Cycle','dsa'],['LeetCode #141 Linked List Cycle','lc']] },
+    { day:'Fri', date:'Jul 11', topics:[['Python: Modules, pip, venv','python'],['LeetCode #206 Reverse Linked List','lc'],['CN: TCP/IP','cs']] },
+    { day:'Sat', date:'Jul 12', topics:[['Python: Regex, datetime','python'],['LeetCode #21 Merge Sorted Lists','lc'],['DBMS: Joins, Normalization','cs']] },
+    { day:'Sun', date:'Jul 13', topics:[['Revision + Push code to GitHub','rest']] },
+  ],
+  week3: [
+    { day:'Mon', date:'Jul 14', topics:[['Recursion: Basics + Factorial, Fibonacci','dsa'],['LeetCode #70 Climbing Stairs','lc'],['OOP: Concepts (SOLID)','cs']] },
+    { day:'Tue', date:'Jul 15', topics:[['Recursion: Tower of Hanoi, Power','dsa'],['LeetCode #509 Fibonacci','lc'],['OS: Memory Management','cs']] },
+    { day:'Wed', date:'Jul 16', topics:[['Binary Search: Template','dsa'],['LeetCode #704 Binary Search','lc'],['LeetCode #35 Search Insert','lc']] },
+    { day:'Thu', date:'Jul 17', topics:[['Sorting: Bubble, Selection, Insertion','dsa'],['LeetCode #75 Sort Colors','lc'],['DBMS: Transactions, ACID','cs']] },
+    { day:'Fri', date:'Jul 18', topics:[['Sorting: Merge Sort, Quick Sort','dsa'],['LeetCode #912 Sort Array','lc'],['CN: HTTP, DNS','cs']] },
+    { day:'Sat', date:'Jul 19', topics:[['Hashing: dict, Counter, defaultdict','dsa'],['LeetCode #217 Contains Duplicate','lc'],['LeetCode #242 Valid Anagram','lc']] },
+    { day:'Sun', date:'Jul 20', topics:[['Full revision + Mock test (5 Qs)','rest']] },
+  ],
+  week4: [
+    { day:'Mon', date:'Jul 21', topics:[['Trees: BFS, DFS, Inorder/Preorder','dsa'],['LeetCode #104 Max Depth of Tree','lc'],['OOP: Abstract, Interface','cs']] },
+    { day:'Tue', date:'Jul 22', topics:[['BST: Insert, Search, Delete','dsa'],['LeetCode #700 Search in BST','lc'],['LeetCode #98 Validate BST','lc']] },
+    { day:'Wed', date:'Jul 23', topics:[['Heap: heapq module, Min/Max Heap','dsa'],['LeetCode #215 Kth Largest','lc'],['DBMS: Indexing, Views','cs']] },
+    { day:'Thu', date:'Jul 24', topics:[['Graphs: Adjacency list, BFS, DFS','dsa'],['LeetCode #733 Flood Fill','lc'],['LeetCode #200 Number of Islands','lc']] },
+    { day:'Fri', date:'Jul 25', topics:[['DP: Intro, Memoization','dsa'],['LeetCode #198 House Robber','lc'],['OS: File System','cs']] },
+    { day:'Sat', date:'Jul 26', topics:[['DP: 0/1 Knapsack, Coin Change','dsa'],['LeetCode #322 Coin Change','lc'],['LeetCode #416 Partition Equal Subset','lc']] },
+    { day:'Sun', date:'Jul 27', topics:[['Mock Interview (10 Qs, 90 min)','rest']] },
+  ],
+  week5: [
+    { day:'Mon', date:'Jul 28', topics:[['Strings: Patterns, KMP intro','dsa'],['LeetCode #3 Longest Substring','lc'],['SE: SDLC Models','cs']] },
+    { day:'Tue', date:'Jul 29', topics:[['Tries: Insert, Search','dsa'],['LeetCode #208 Implement Trie','lc'],['SE: Agile, Testing','cs']] },
+    { day:'Wed', date:'Jul 30', topics:[['Backtracking: Intro','dsa'],['LeetCode #46 Permutations','lc'],['LeetCode #78 Subsets','lc']] },
+    { day:'Thu', date:'Jul 31', topics:[['Greedy Algorithms','dsa'],['LeetCode #455 Assign Cookies','lc'],['CN: Routing, Protocols','cs']] },
+    { day:'Fri', date:'Aug 1',  topics:[['Bit Manipulation','dsa'],['LeetCode #136 Single Number','lc'],['LeetCode #191 Hamming Weight','lc']] },
+    { day:'Sat', date:'Aug 2',  topics:[['Mixed LeetCode Practice (5 Qs)','lc'],['Core Subject Revision','cs']] },
+    { day:'Sun', date:'Aug 3',  topics:[['DSA Full Revision + Weak Topics','rest']] },
+  ],
+  week6: [
+    { day:'Mon', date:'Aug 4',  topics:[['Flask: Setup, Routes, Requests','be'],['LeetCode #88 Merge Sorted Array','lc']] },
+    { day:'Tue', date:'Aug 5',  topics:[['Flask: Templates, Static Files','be'],['LeetCode #169 Majority Element','lc']] },
+    { day:'Wed', date:'Aug 6',  topics:[['Flask: JSON APIs, Postman','be'],['LeetCode #238 Product of Array Except Self','lc']] },
+    { day:'Thu', date:'Aug 7',  topics:[['Flask-SQLAlchemy: Models, CRUD','be'],['LeetCode #153 Find Min in Rotated Array','lc']] },
+    { day:'Fri', date:'Aug 8',  topics:[['Flask: Auth, JWT, bcrypt','be'],['LeetCode #33 Search in Rotated Array','lc']] },
+    { day:'Sat', date:'Aug 9',  topics:[['Backend Project: Task Manager API (Part 1)','be'],['Core Subject: OS Quick Revision','cs']] },
+    { day:'Sun', date:'Aug 10', topics:[['Backend Project: Task Manager API (Part 2)','be']] },
+  ],
+  week7: [
+    { day:'Mon', date:'Aug 11', topics:[['Backend: Error handling, Validation','be'],['LeetCode #19 Remove Nth Node','lc']] },
+    { day:'Tue', date:'Aug 12', topics:[['Backend: API Testing, Postman Collection','be'],['LeetCode #24 Swap Pairs','lc']] },
+    { day:'Wed', date:'Aug 13', topics:[['Backend: PostgreSQL Setup + Migrate','be'],['LeetCode #143 Reorder List','lc']] },
+    { day:'Thu', date:'Aug 14', topics:[['Deploy: Git push, Render / Vercel config','be'],['DBMS: Quick Revision','cs']] },
+    { day:'Fri', date:'Aug 15', topics:[['Independence Day — Rest / Revision','rest']] },
+    { day:'Sat', date:'Aug 16', topics:[['Backend: Live URL + README + Postman','be'],['CN: Quick Revision','cs']] },
+    { day:'Sun', date:'Aug 17', topics:[['Mock Interview (12 Qs: DSA + CS)','rest']] },
+  ],
+  week8: [
+    { day:'Mon', date:'Aug 18', topics:[['LeetCode Hard #42 Trapping Rain Water','lc'],['OOP Revision','cs']] },
+    { day:'Tue', date:'Aug 19', topics:[['LeetCode Hard #76 Minimum Window Substring','lc'],['SE Revision','cs']] },
+    { day:'Wed', date:'Aug 20', topics:[['Aptitude + Reasoning Practice','rest'],['Resume Polishing','rest']] },
+    { day:'Thu', date:'Aug 21', topics:[['Mock Test 1 (Full: 15 DSA + CS)','rest']] },
+    { day:'Fri', date:'Aug 22', topics:[['Weak Areas Revision (from mock)','rest'],['Backend Project final polish','be']] },
+    { day:'Sat', date:'Aug 23', topics:[['Mock Test 2 (LeetCode 10 Qs timed)','rest'],['Behavioral Interview Prep','rest']] },
+    { day:'Sun', date:'Aug 24', topics:[['Rest + Light revision only','rest']] },
+  ],
+  week9: [
+    { day:'Mon', date:'Aug 25', topics:[['Full DSA Cheatsheet Revision','dsa'],['Top 10 OS Qs','cs']] },
+    { day:'Tue', date:'Aug 26', topics:[['Full DBMS + SQL Revision','cs'],['LeetCode Easy 5 Qs','lc']] },
+    { day:'Wed', date:'Aug 27', topics:[['CN + OOP Key Topics','cs'],['Flask API Code Walkthrough','be']] },
+    { day:'Thu', date:'Aug 28', topics:[['Mock Interview (HR + Tech)','rest'],['GitHub cleanup','rest']] },
+    { day:'Fri', date:'Aug 29', topics:[['Final Revision — Top 20 LeetCode','lc'],['Portfolio Review','rest']] },
+    { day:'Sat', date:'Aug 30', topics:[['🎯 PLACEMENT READY! REST & CONFIDENCE','rest']] },
+  ],
+};
+
+const pythonTopics = [
+  { name:'Variables, Data Types, I/O', meta:'Day 1 · Jun 30' },
+  { name:'Strings & String Methods', meta:'Day 2 · Jul 1' },
+  { name:'Lists, Tuples, Sets, Dicts', meta:'Day 3 · Jul 2' },
+  { name:'Functions, *args, **kwargs', meta:'Day 4 · Jul 3' },
+  { name:'File I/O, Exception Handling', meta:'Day 5 · Jul 4' },
+  { name:'OOP: Classes, Inheritance', meta:'Day 6-7 · Jul 5-6' },
+  { name:'Decorators, Generators', meta:'Day 9 · Jul 8' },
+  { name:'List/Dict Comprehensions', meta:'Day 10 · Jul 9' },
+  { name:'Lambda, map, filter, zip', meta:'Day 11 · Jul 10' },
+  { name:'Modules, pip, Virtual Env', meta:'Day 12 · Jul 11' },
+];
+
+const dsTopics = [
+  { name:'Arrays & 2D Arrays', meta:'Week 1 · Prefix Sum, Sliding Window' },
+  { name:'Stack (using list)', meta:'Week 2 · Monotonic Stack' },
+  { name:'Queue (deque)', meta:'Week 2 · BFS base' },
+  { name:'Linked List', meta:'Week 2 · Singly + Doubly' },
+  { name:'Binary Tree & BST', meta:'Week 4 · BFS/DFS' },
+  { name:'Heap (heapq)', meta:'Week 4 · Priority Queue' },
+  { name:'Graph (Adj. List)', meta:'Week 4 · BFS, DFS, Cycle' },
+  { name:'Trie', meta:'Week 5 · Insert, Search' },
+  { name:'HashMap (dict)', meta:'Week 3 · Counter, defaultdict' },
+];
+
+const algoTopics = [
+  { name:'Binary Search', meta:'Week 3' },
+  { name:'Sorting (Merge, Quick)', meta:'Week 3' },
+  { name:'Recursion & Backtracking', meta:'Week 3-5' },
+  { name:'Dynamic Programming', meta:'Week 4 · Memoization + Tabulation' },
+  { name:'Greedy', meta:'Week 5' },
+  { name:'Two Pointers', meta:'Week 1-3' },
+  { name:'Sliding Window', meta:'Week 1-3' },
+  { name:'Bit Manipulation', meta:'Week 5' },
+];
+
+const leetcodeProblems = [
+  // Arrays
+  { num:'1',   name:'Two Sum',                         cat:'Array',        diff:'easy' },
+  { num:'26',  name:'Remove Duplicates from Sorted Array', cat:'Array',  diff:'easy' },
+  { num:'121', name:'Best Time to Buy and Sell Stock', cat:'Array',        diff:'easy' },
+  { num:'217', name:'Contains Duplicate',              cat:'Array',        diff:'easy' },
+  { num:'238', name:'Product of Array Except Self',    cat:'Array',        diff:'medium' },
+  { num:'53',  name:'Maximum Subarray',                cat:'Array',        diff:'medium' },
+  { num:'75',  name:'Sort Colors',                     cat:'Array',        diff:'medium' },
+  { num:'88',  name:'Merge Sorted Array',              cat:'Array',        diff:'easy' },
+  { num:'169', name:'Majority Element',                cat:'Array',        diff:'easy' },
+  // Strings
+  { num:'242', name:'Valid Anagram',                   cat:'String',       diff:'easy' },
+  { num:'125', name:'Valid Palindrome',                cat:'String',       diff:'easy' },
+  { num:'3',   name:'Longest Substring Without Repeating', cat:'String',  diff:'medium' },
+  { num:'76',  name:'Minimum Window Substring',        cat:'String',       diff:'hard' },
+  { num:'49',  name:'Group Anagrams',                  cat:'String',       diff:'medium' },
+  { num:'647', name:'Palindromic Substrings',          cat:'String',       diff:'medium' },
+  // Linked List
+  { num:'206', name:'Reverse Linked List',             cat:'Linked List',  diff:'easy' },
+  { num:'141', name:'Linked List Cycle',               cat:'Linked List',  diff:'easy' },
+  { num:'21',  name:'Merge Two Sorted Lists',          cat:'Linked List',  diff:'easy' },
+  { num:'19',  name:'Remove Nth Node From End',        cat:'Linked List',  diff:'medium' },
+  { num:'24',  name:'Swap Nodes in Pairs',             cat:'Linked List',  diff:'medium' },
+  { num:'143', name:'Reorder List',                    cat:'Linked List',  diff:'medium' },
+  // Trees
+  { num:'104', name:'Maximum Depth of Binary Tree',   cat:'Tree',          diff:'easy' },
+  { num:'226', name:'Invert Binary Tree',              cat:'Tree',          diff:'easy' },
+  { num:'700', name:'Search in a Binary Search Tree', cat:'Tree',          diff:'easy' },
+  { num:'98',  name:'Validate Binary Search Tree',    cat:'Tree',          diff:'medium' },
+  { num:'102', name:'Binary Tree Level Order Traversal', cat:'Tree',       diff:'medium' },
+  { num:'236', name:'Lowest Common Ancestor of BST',  cat:'Tree',          diff:'medium' },
+  // Searching / Sorting
+  { num:'704', name:'Binary Search',                  cat:'Binary Search',  diff:'easy' },
+  { num:'33',  name:'Search in Rotated Sorted Array', cat:'Binary Search',  diff:'medium' },
+  { num:'153', name:'Find Minimum in Rotated Array',  cat:'Binary Search',  diff:'medium' },
+  { num:'35',  name:'Search Insert Position',         cat:'Binary Search',  diff:'easy' },
+  // Dynamic Programming
+  { num:'70',  name:'Climbing Stairs',                cat:'DP',             diff:'easy' },
+  { num:'509', name:'Fibonacci Number',               cat:'DP',             diff:'easy' },
+  { num:'198', name:'House Robber',                   cat:'DP',             diff:'medium' },
+  { num:'322', name:'Coin Change',                    cat:'DP',             diff:'medium' },
+  { num:'416', name:'Partition Equal Subset Sum',     cat:'DP',             diff:'medium' },
+  { num:'300', name:'Longest Increasing Subsequence', cat:'DP',             diff:'medium' },
+  // Graphs
+  { num:'200', name:'Number of Islands',              cat:'Graph',          diff:'medium' },
+  { num:'733', name:'Flood Fill',                     cat:'Graph',          diff:'easy' },
+  { num:'207', name:'Course Schedule',                cat:'Graph',          diff:'medium' },
+  { num:'417', name:'Pacific Atlantic Water Flow',    cat:'Graph',          diff:'medium' },
+  // Stack / Queue
+  { num:'20',  name:'Valid Parentheses',              cat:'Stack',          diff:'easy' },
+  { num:'155', name:'Min Stack',                      cat:'Stack',          diff:'medium' },
+  { num:'215', name:'Kth Largest Element in Array',  cat:'Heap',            diff:'medium' },
+  // Backtracking
+  { num:'46',  name:'Permutations',                   cat:'Backtracking',   diff:'medium' },
+  { num:'78',  name:'Subsets',                        cat:'Backtracking',   diff:'medium' },
+  // Bit Manipulation
+  { num:'136', name:'Single Number',                  cat:'Bit Manip',      diff:'easy' },
+  { num:'191', name:'Number of 1 Bits',               cat:'Bit Manip',      diff:'easy' },
+  // Hard
+  { num:'42',  name:'Trapping Rain Water',            cat:'Array',          diff:'hard' },
+  { num:'84',  name:'Largest Rectangle in Histogram', cat:'Stack',          diff:'hard' },
+  { num:'124', name:'Binary Tree Maximum Path Sum',   cat:'Tree',           diff:'hard' },
+];
+
+const coreSubjects = [
+  {
+    icon:'🖥️', color:'rgba(108,99,255,0.2)', title:'Operating Systems',
+    topics:['Process & Thread Lifecycle','CPU Scheduling (FCFS, SJF, Round Robin)','Deadlock (Banker\'s Algorithm)','Memory Management (Paging, Segmentation)','Virtual Memory, Page Replacement','File Systems & I/O Management','Semaphores & Mutex','Context Switching','IPC (Pipes, Shared Memory, Message Queue)','Interview: 30 classic OS Qs']
+  },
+  {
+    icon:'🗄️', color:'rgba(20,184,166,0.2)', title:'DBMS',
+    topics:['ER Model & Entity Relationships','Normalization (1NF, 2NF, 3NF, BCNF)','SQL: DDL, DML, DCL, TCL','Joins (Inner, Outer, Self, Cross)','Indexing (B-Tree, Hash)','Transactions & ACID Properties','Concurrency Control','Views, Stored Procedures, Triggers','NoSQL Basics (MongoDB intro)','Interview: 30 classic DBMS Qs']
+  },
+  {
+    icon:'🌐', color:'rgba(245,158,11,0.2)', title:'Computer Networks',
+    topics:['OSI & TCP/IP Models (all 7 layers)','IP Addressing, Subnetting, CIDR','TCP vs UDP','HTTP/HTTPS, DNS, DHCP','Routing Algorithms (Dijkstra)','ARP, MAC Addresses','Firewalls & NAT','SSL/TLS, Cryptography basics','Socket Programming (Python)','Interview: 25 classic CN Qs']
+  },
+  {
+    icon:'🔷', color:'rgba(236,72,153,0.2)', title:'OOP Concepts',
+    topics:['4 Pillars: Encapsulation, Abstraction, Inheritance, Polymorphism','Classes, Objects, Constructors','Overloading vs Overriding','Abstract Classes & Interfaces','SOLID Principles','Design Patterns (Singleton, Factory)','Python-specific OOP features','Composition vs Inheritance','Memory (Stack vs Heap for objects)','Interview: 25 classic OOP Qs']
+  },
+  {
+    icon:'⚙️', color:'rgba(34,197,94,0.2)', title:'Software Engineering',
+    topics:['SDLC Models (Waterfall, Agile, Scrum)','Requirements Engineering','UML Diagrams (Class, Sequence, Use Case)','Software Testing (Unit, Integration, System)','Version Control (Git Workflow)','Agile & Sprint Planning','Software Metrics & Quality','DevOps Basics','REST API Design Principles','Interview: 20 classic SE Qs']
+  },
+];
+
+// ─── RENDER TIMETABLE ─────────────────────────────────────────────
+const pillClass = { python:'pill-python', dsa:'pill-dsa', lc:'pill-lc', cs:'pill-cs', be:'pill-be', rest:'pill-rest' };
+
+function renderWeek(weekKey) {
+  const container = document.getElementById(weekKey);
+  if (!container) return;
+  timetable[weekKey].forEach(d => {
+    const row = document.createElement('div');
+    row.className = 'day-row';
+    const topics = d.topics.map(([label, type]) =>
+      `<span class="topic-pill ${pillClass[type] || 'pill-rest'}">${label}</span>`
+    ).join('');
+    row.innerHTML = `
+      <div class="day-label">${d.day}<div class="date">${d.date}</div></div>
+      <div class="day-topics">${topics}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+Object.keys(timetable).forEach(renderWeek);
+
+// ─── RENDER DSA ───────────────────────────────────────────────────
+function renderTopics(containerId, items, counter = { n: 1 }) {
+  const c = document.getElementById(containerId);
+  items.forEach(item => {
+    c.innerHTML += `
+      <div class="topic-card">
+        <div class="topic-num">${String(counter.n++).padStart(2,'0')}</div>
+        <div class="topic-info">
+          <div class="topic-name">${item.name}</div>
+          <div class="topic-meta">${item.meta}</div>
+        </div>
+        <div class="topic-check" onclick="toggleCheck(this)"></div>
+      </div>`;
+  });
+}
+
+const counter = { n: 1 };
+renderTopics('python-topics', pythonTopics, counter);
+const counter2 = { n: 1 };
+renderTopics('ds-topics', dsTopics, counter2);
+const counter3 = { n: dsTopics.length + 1 };
+renderTopics('algo-topics', algoTopics, counter3);
+
+function toggleCheck(el) {
+  el.classList.toggle('done');
+  el.textContent = el.classList.contains('done') ? '✓' : '';
+}
+
+// ─── RENDER LEETCODE ──────────────────────────────────────────────
+const tbody = document.getElementById('lc-tbody');
+leetcodeProblems.forEach((p, i) => {
+  const diffClass = { easy:'diff-easy', medium:'diff-medium', hard:'diff-hard' }[p.diff];
+  tbody.innerHTML += `
+    <tr>
+      <td class="q-num">${String(i+1).padStart(2,'0')}</td>
+      <td style="color:var(--text); font-weight:500">${p.num}. ${p.name}</td>
+      <td>${p.cat}</td>
+      <td><span class="diff ${diffClass}">${p.diff}</span></td>
+      <td><a class="lc-link" href="https://leetcode.com/problems/${p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}" target="_blank">Solve →</a></td>
+    </tr>`;
+});
+
+// ─── RENDER CORE SUBJECTS ─────────────────────────────────────────
+const grid = document.getElementById('core-subjects-grid');
+coreSubjects.forEach(s => {
+  const topics = s.topics.map(t => `<li>${t}</li>`).join('');
+  grid.innerHTML += `
+    <div class="subject-card">
+      <div class="subject-header">
+        <div class="subject-icon" style="background:${s.color}">${s.icon}</div>
+        <div class="subject-title">${s.title}</div>
+      </div>
+      <ul class="subject-topics">${topics}</ul>
+    </div>`;
+});
+
+// ─── TAB SWITCHING ────────────────────────────────────────────────
+function switchTab(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
